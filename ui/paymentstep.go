@@ -7,7 +7,6 @@ import (
 	"webtyp.com/lang"
 	"webtyp.com/model"
 	"webtyp.com/router"
-	"webtyp.com/time"
 	"webtyp.com/widget"
 
 	. "webtyp.com/dom"
@@ -197,7 +196,7 @@ func (s *PaymentStep) startTerminal() {
 
 // pollTerminal consulta la máquina cada terminalPollMillis hasta que el pago deja de estar PENDING.
 func (s *PaymentStep) pollTerminal(id string) {
-	time.AfterFunc(terminalPollMillis, func() {
+	AfterFunc(terminalPollMillis, func() {
 		rows := &paymentmanager.PaymentList{}
 		s.Caller.Call(router.Operation{Module: paymentmanager.ModelName, Entity: (&paymentmanager.Payment{}).ModelName(), Action: model.Read}, &crud.ReadArgs{ID: id}, rows, func(err error) {
 			var out paymentmanager.Payment
