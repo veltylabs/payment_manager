@@ -9,7 +9,7 @@ func (p *ChargeResult) Read(a crud.CurrentUser, filter *ChargeResult, args crud.
 	if filter.ReferenceModule == "" || filter.ReferenceId == "" {
 		return nil, ErrMissingArgs
 	}
-	amount, currency, payable, err := m.Charge(filter.TenantId, filter.ReferenceModule, filter.ReferenceId)
+	amount, currency, payable, err := m.Charge(m.tenantID, filter.ReferenceModule, filter.ReferenceId)
 	if err != nil {
 		return nil, err
 	}

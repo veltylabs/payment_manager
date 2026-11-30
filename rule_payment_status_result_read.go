@@ -9,7 +9,7 @@ func (p *PaymentStatusResult) Read(a crud.CurrentUser, filter *PaymentStatusResu
 	if filter.Id == "" {
 		return nil, ErrMissingArgs
 	}
-	pay, err := m.repo.paymentById(filter.TenantId, filter.Id)
+	pay, err := m.repo.paymentById(m.tenantID, filter.Id)
 	if err != nil {
 		return nil, err
 	}

@@ -122,7 +122,6 @@ var PaymentStatusResultModel = model.Definition{
 	Name: "payment_status_result",
 	Fields: model.Fields{
 		{Name: "id", Type: model.Text()},
-		{Name: "tenant_id", Type: model.Text(), NotNull: true},
 		{Name: "status", Type: model.Text()},
 	},
 	Allow: model.Read,
@@ -134,7 +133,6 @@ var PaymentStatusResultModel = model.Definition{
 var ChargeResultModel = model.Definition{
 	Name: "charge_result",
 	Fields: model.Fields{
-		{Name: "tenant_id", Type: model.Text(), NotNull: true},
 		{Name: "reference_module", Type: model.Text(), NotNull: true},
 		{Name: "reference_id", Type: model.Text(), NotNull: true},
 		{Name: "amount", Type: model.Int()},
