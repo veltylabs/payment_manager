@@ -15,7 +15,7 @@ require (
 	webtyp.com/lang v0.1.22
 	webtyp.com/model v0.2.26
 	webtyp.com/money v0.2.0
-	webtyp.com/orm v0.12.33
+	webtyp.com/orm v0.12.45
 	webtyp.com/router v0.5.11
 	webtyp.com/storage v0.2.8
 	webtyp.com/svg v0.3.30
