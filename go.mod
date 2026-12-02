@@ -12,7 +12,7 @@ require (
 	webtyp.com/fmt v1.0.5
 	webtyp.com/html v0.0.30
 	webtyp.com/input v0.2.4
-	webtyp.com/lang v0.1.22
+	webtyp.com/lang v0.1.24
 	webtyp.com/model v0.2.27
 	webtyp.com/money v0.2.0
 	webtyp.com/orm v0.12.45
