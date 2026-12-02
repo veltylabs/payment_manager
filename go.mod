@@ -22,7 +22,7 @@ require (
 	webtyp.com/time v0.6.7
 	webtyp.com/unixid v0.3.2
 	webtyp.com/view v0.6.74
-	webtyp.com/widget v0.6.54
+	webtyp.com/widget v0.6.57
 )
 
 require (
