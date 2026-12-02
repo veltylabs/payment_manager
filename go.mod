@@ -3,26 +3,26 @@ module github.com/veltylabs/payment_manager
 go 1.26.8
 
 require (
-	webtyp.com/components v0.8.75
+	webtyp.com/components v0.8.83
 	webtyp.com/crud v0.0.22
-	webtyp.com/css v0.4.31
+	webtyp.com/css v0.4.36
 	webtyp.com/ddl v0.0.59
 	webtyp.com/dom v0.13.34
 	webtyp.com/events v0.1.15
-	webtyp.com/fmt v1.0.4
+	webtyp.com/fmt v1.0.5
 	webtyp.com/html v0.0.30
 	webtyp.com/input v0.2.4
 	webtyp.com/lang v0.1.22
-	webtyp.com/model v0.2.26
+	webtyp.com/model v0.2.27
 	webtyp.com/money v0.2.0
 	webtyp.com/orm v0.12.45
 	webtyp.com/router v0.5.11
 	webtyp.com/storage v0.2.8
-	webtyp.com/svg v0.3.30
+	webtyp.com/svg v0.3.43
 	webtyp.com/time v0.6.7
 	webtyp.com/unixid v0.3.2
 	webtyp.com/view v0.6.74
-	webtyp.com/widget v0.6.49
+	webtyp.com/widget v0.6.54
 )
 
 require (
