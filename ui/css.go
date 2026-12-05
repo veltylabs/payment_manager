@@ -5,31 +5,31 @@ package ui
 import (
 	"webtyp.com/css"
 	"webtyp.com/widget"
-	"webtyp.com/widget/style"
+	"webtyp.com/widgetstyle"
 )
 
 // RenderCSS es el paso de pago: monto destacado, error visible, cuerpo en
 // columna, el campo con la superficie de formulario y el botón al inicio (fila).
 func (s *PaymentStep) RenderCSS() *css.Stylesheet {
-	return style.For(s).
-		Root(style.Stack(style.Space3)).
-		Part(PartAmount, style.FontSize(style.TextLg), style.FontWeight(style.WeightBold)).
-		Part(PartError, style.As(style.DangerWash), style.FontSize(style.TextSm)).
-		Part(PartBody, style.Stack(style.Space3)).
-		Part(PartInput, style.As(style.Field), style.Round(style.RadiusMd), style.PadInline(style.Space3), style.ControlBox()).
-		Part(PartActions, style.Row(style.Space2)).
-		Part(PartPay, style.Button(style.Primary)).
-		When(widget.Busy, PartPay, style.As(style.Inactive)).
+	return widgetstyle.For(s).
+		Root(widgetstyle.Stack(widgetstyle.Space3)).
+		Part(PartAmount, widgetstyle.FontSize(widgetstyle.TextLg), widgetstyle.FontWeight(widgetstyle.WeightBold)).
+		Part(PartError, widgetstyle.As(widgetstyle.DangerWash), widgetstyle.FontSize(widgetstyle.TextSm)).
+		Part(PartBody, widgetstyle.Stack(widgetstyle.Space3)).
+		Part(PartInput, widgetstyle.As(widgetstyle.Field), widgetstyle.Round(widgetstyle.RadiusMd), widgetstyle.PadInline(widgetstyle.Space3), widgetstyle.ControlBox()).
+		Part(PartActions, widgetstyle.Row(widgetstyle.Space2)).
+		Part(PartPay, widgetstyle.Button(widgetstyle.Primary)).
+		When(widget.Busy, PartPay, widgetstyle.As(widgetstyle.Inactive)).
 		Stylesheet()
 }
 
 // RenderCSS es la pantalla Pagos: barra de acciones, mensaje, lista y detalle.
 func (v *PaymentsView) RenderCSS() *css.Stylesheet {
-	return style.For(v).
-		Root(style.Stack(style.Space4), style.Pad(style.Space4)).
-		Part(PartToolbar, style.Row(style.Space2)).
-		Part(PartMessage, style.FontSize(style.TextSm)).
-		Part(PartDetail, style.Stack(style.Space3), style.As(style.Panel), style.Pad(style.Space4)).
-		Part(PartRefund, style.Stack(style.Space2)).
+	return widgetstyle.For(v).
+		Root(widgetstyle.Stack(widgetstyle.Space4), widgetstyle.Pad(widgetstyle.Space4)).
+		Part(PartToolbar, widgetstyle.Row(widgetstyle.Space2)).
+		Part(PartMessage, widgetstyle.FontSize(widgetstyle.TextSm)).
+		Part(PartDetail, widgetstyle.Stack(widgetstyle.Space3), widgetstyle.As(widgetstyle.Panel), widgetstyle.Pad(widgetstyle.Space4)).
+		Part(PartRefund, widgetstyle.Stack(widgetstyle.Space2)).
 		Stylesheet()
 }
