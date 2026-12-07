@@ -18,7 +18,7 @@ require (
 	webtyp.com/orm v0.12.45
 	webtyp.com/router v0.5.17
 	webtyp.com/storage v0.2.9
-	webtyp.com/svg v0.3.45
+	webtyp.com/svg v0.3.46
 	webtyp.com/time v0.6.8
 	webtyp.com/unixid v0.3.2
 	webtyp.com/view v0.6.113
