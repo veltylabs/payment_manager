@@ -6,7 +6,7 @@ require (
 	webtyp.com/components v0.8.86
 	webtyp.com/crud v0.0.23
 	webtyp.com/css v0.4.38
-	webtyp.com/ddl v0.0.59
+	webtyp.com/ddl v0.0.62
 	webtyp.com/dom v0.13.35
 	webtyp.com/events v0.1.15
 	webtyp.com/fmt v1.0.5
