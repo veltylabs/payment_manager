@@ -15,7 +15,7 @@ func (m *Module) NextReceiptNumber(tenantId string) (string, error) {
 	var next int64
 	err := m.db.Tx(func(tx *orm.DB) error {
 		var pc PaymentCounter
-		_, err := ReadOnePaymentCounter(tx.Query(&pc).Where(PaymentCounter_.TenantId).Eq(tenantId), &pc)
+		err := tx.Query(&pc).Where(PaymentCounter_.TenantId).Eq(tenantId).ReadOne()
 		if orm.IsNotFound(err) {
 			pc = PaymentCounter{
 				TenantId:   tenantId,

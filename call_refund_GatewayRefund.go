@@ -3,7 +3,7 @@ package paymentmanager
 import "webtyp.com/crud"
 
 func (p *Refund) GatewayRefund(a crud.CurrentUser, m *Module, key crud.IdempotencyKey) (crud.FieldsToSave, error) {
-	pay, err := m.repo.paymentById(p.TenantId, p.PaymentId)
+	pay, err := m.repo.paymentById(m.tenantID, p.PaymentId)
 	if err != nil {
 		return nil, err
 	}

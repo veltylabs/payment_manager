@@ -16,6 +16,7 @@
     "PARTIALLY_REFUNDED": ["Devuelto en parte", "部分退款", "आंशिक रूप से वापस किया गया", "مسترد جزئيا", "Reembolsado parcialmente", "Partiellement remboursé", "Teilweise erstattet", "Частично возвращено"],
     "PENDING": ["Pendiente", "待处理", "लंबित", "قيد الانتظار", "Pendente", "En attente", "Ausstehend", "В ожидании"],
     "Pay online": ["Pagar en línea", "在线支付", "ऑनलाइन भुगतान करें", "الدفع عبر الإنترنت", "Pagar online", "Payer en ligne", "Online bezahlen", "Оплатить онлайн"],
+    "Payment records, reconciliation and refunds.": ["Registro de pagos, conciliación y devoluciones.", "付款记录、对账和退款。", "भुगतान रिकॉर्ड, मिलान और धनवापसी।", "سجل المدفوعات والتسوية والمبالغ المستردة.", "Registro de pagamentos, conciliação e reembolsos.", "Registre des paiements, rapprochement et remboursements.", "Zahlungsverlauf, Abgleich und Erstattungen.", "Учёт платежей, сверка и возвраты."],
     "Payments": ["Pagos", "付款", "भुगतान", "المدفوعات", "Pagamentos", "Paiements", "Zahlungen", "Платежи"],
     "REFUNDED": ["Devuelto", "已退款", "वापस किया गया", "مسترد", "Reembolsado", "Remboursé", "Erstattet", "Возвращено"],
     "Reason": ["Motivo", "原因 zh", "कारण hi", "السبب ar", "Motivo pt", "Raison", "Grund de", "Причина ru"],

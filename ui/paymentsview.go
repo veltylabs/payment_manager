@@ -51,7 +51,6 @@ type PaymentsView struct {
 
 	caller    router.Caller
 	ids       model.IDGenerator
-	tenantID  string
 	presenter view.Presenter
 	list      *targetlist.TargetList
 	message   *SignalString
@@ -64,11 +63,10 @@ type PaymentsView struct {
 }
 
 // NewPaymentsView arma la pantalla; Init carga los pagos.
-func NewPaymentsView(caller router.Caller, ids model.IDGenerator, tenantID string) *PaymentsView {
+func NewPaymentsView(caller router.Caller, ids model.IDGenerator) *PaymentsView {
 	v := &PaymentsView{
 		caller:       caller,
 		ids:          ids,
-		tenantID:     tenantID,
 		presenter:    paymentmanager.NewView(caller),
 		message:      NewString(""),
 		detail:       NewNodes(),

@@ -7,7 +7,7 @@ import (
 
 // call_payment_manual_confirmation_confirm.go — WaitForReply
 func (p *PaymentManualConfirmation) Confirm(a crud.CurrentUser, m *Module, key crud.IdempotencyKey) (crud.FieldsToSave, error) {
-	pay, err := m.repo.paymentById(p.TenantId, p.PaymentId)
+	pay, err := m.repo.paymentById(m.tenantID, p.PaymentId)
 	if err != nil {
 		return nil, err
 	}

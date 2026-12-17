@@ -4,7 +4,7 @@ import "webtyp.com/crud"
 
 // call_online_payment_request_gateway_start.go — WaitForReply; la respuesta del create lleva lo que se establece aquí
 func (p *OnlinePaymentRequest) GatewayStart(a crud.CurrentUser, m *Module, key crud.IdempotencyKey) (crud.FieldsToSave, error) {
-	pay, err := m.repo.paymentById(p.TenantId, p.PaymentId)
+	pay, err := m.repo.paymentById(m.tenantID, p.PaymentId)
 	if err != nil {
 		return nil, err
 	}

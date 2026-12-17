@@ -13,16 +13,15 @@ type repository struct {
 
 // readOnePayment traduce "no encontrado" al centinela de dominio; cualquier otro
 // error de la base se propaga tal cual.
-// p debe ser el mismo modelo que se pasó a Query: ReadOne escanea en él.
 func readOnePayment(qb *orm.QB, p *Payment) (Payment, error) {
-	got, err := ReadOnePayment(qb, p)
+	err := qb.ReadOne()
 	if orm.IsNotFound(err) {
 		return Payment{}, ErrNotFound
 	}
 	if err != nil {
 		return Payment{}, err
 	}
-	return *got, nil
+	return *p, nil
 }
 
 func (r *repository) paymentById(tenantId, id string) (Payment, error) {
@@ -59,7 +58,8 @@ func (r *repository) oldPendingPayments(tenantId string, channel string, before 
 }
 
 func readAllPayments(qb *orm.QB) ([]Payment, error) {
-	rows, err := ReadAllPayment(qb)
+	var rows PaymentList
+	err := qb.ReadList(&rows)
 	if err != nil {
 		return nil, err
 	}
@@ -71,7 +71,8 @@ func readAllPayments(qb *orm.QB) ([]Payment, error) {
 }
 
 func (r *repository) refundsByPayment(tenantId, paymentId string) ([]Refund, error) {
-	rows, err := ReadAllRefund(r.db.Query(&Refund{}).Where(Refund_.TenantId).Eq(tenantId).Where(Refund_.PaymentId).Eq(paymentId))
+	var rows RefundList
+	err := r.db.Query(&Refund{}).Where(Refund_.TenantId).Eq(tenantId).Where(Refund_.PaymentId).Eq(paymentId).ReadList(&rows)
 	if err != nil {
 		return nil, err
 	}

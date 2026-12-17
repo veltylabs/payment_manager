@@ -53,10 +53,10 @@ var PaymentModel = model.Definition{
 		{Name: "tenant_id", Type: model.Text(), NotNull: true, ServerOnly: true},
 		{Name: "reference_module", Type: model.Text(), NotNull: true, Item: model.ItemDescription, Permitted: model.Permitted{Maximum: 60}},
 		{Name: "reference_id", Type: model.Text(), NotNull: true, Item: model.ItemDescription, Permitted: model.Permitted{Maximum: 64}},
-		{Name: "channel", Type: model.Text(), NotNull: true},
+		{Name: "channel", Type: model.Text(), NotNull: true, ServerOnly: true},
 		{Name: "method", Type: model.Text(), NotNull: true, Item: model.ItemDescription},
 		{Name: "amount", Type: model.Int(), NotNull: true, Item: model.ItemLabel, ServerOnly: true},
-		{Name: "currency", Type: model.Text(), NotNull: true, Item: model.ItemDescription, Permitted: model.Permitted{Letters: true, Minimum: 3, Maximum: 3}},
+		{Name: "currency", Type: model.Text(), NotNull: true, Item: model.ItemDescription, Permitted: model.Permitted{Letters: true, Minimum: 3, Maximum: 3}, ServerOnly: true},
 		{Name: "status", Type: model.Text(), NotNull: true, Item: model.ItemDescription, ServerOnly: true},
 		{Name: "refunded_amount", Type: model.Int()},
 		{Name: "provider_token", Type: model.Text(), OmitEmpty: true, ServerOnly: true},
@@ -92,8 +92,8 @@ var RefundModel = model.Definition{
 		{Name: "id", Type: model.Text(), DB: &model.FieldDB{PK: true}, NotNull: true, Permitted: model.Permitted{Letters: true, Numbers: true, Extra: []rune{'.', '-', '_'}, Minimum: 1, Maximum: 26}},
 		{Name: "tenant_id", Type: model.Text(), NotNull: true, ServerOnly: true},
 		{Name: "payment_id", Type: model.Text(), Ref: &PaymentModel, DB: &model.FieldDB{RefColumn: "id"}, NotNull: true},
-		{Name: "amount", Type: model.Int(), NotNull: true, Item: model.ItemLabel, ServerOnly: true},
-		{Name: "kind", Type: model.Text(), NotNull: true},
+		{Name: "amount", Type: model.Int(), NotNull: true, Item: model.ItemLabel}, // lo escribe quien devuelve; la regla lo limita al saldo
+		{Name: "kind", Type: model.Text(), NotNull: true, ServerOnly: true},       // la regla (mesón) o la respuesta de la pasarela
 		{Name: "method", Type: model.Text(), OmitEmpty: true},
 		{Name: "reason", Type: input.Textarea(), NotNull: true, Permitted: model.Permitted{Maximum: 255}},
 		{Name: "authorization_code", Type: model.Text(), OmitEmpty: true},

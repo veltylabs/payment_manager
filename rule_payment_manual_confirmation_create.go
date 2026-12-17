@@ -6,7 +6,7 @@ import (
 )
 
 func (p *PaymentManualConfirmation) Create(a crud.CurrentUser, tx crud.Tx, m *Module) (crud.RuleAnswer, error) {
-	pay, err := m.repo.paymentById(p.TenantId, p.PaymentId)
+	pay, err := m.repo.paymentById(m.tenantID, p.PaymentId)
 	if err != nil {
 		return crud.RuleAnswer{}, err
 	}

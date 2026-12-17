@@ -35,13 +35,13 @@ func newModule(t *testing.T, term paymentmanager.Terminal, timeouts paymentmanag
 		IDs:      ids,
 		TenantID: "t1",
 		Charges: []paymentmanager.ChargeSource{
-        func() paymentmanager.ChargeSource {
-            if term == nil {
-                return paymentmanager.ChargeSource{Module: refModule, Reader: fakeCharge{}}
-            }
-            return paymentmanager.ChargeSource{Module: refModule, Reader: fakeCharge{}, Device: "POS-1"}
-        }(),
-    },
+			func() paymentmanager.ChargeSource {
+				if term == nil {
+					return paymentmanager.ChargeSource{Module: refModule, Reader: fakeCharge{}}
+				}
+				return paymentmanager.ChargeSource{Module: refModule, Reader: fakeCharge{}, Device: "POS-1"}
+			}(),
+		},
 		Terminal: term,
 		Timeouts: timeouts,
 	})
@@ -54,7 +54,7 @@ func payTerminal(m *paymentmanager.Module, q *callQueue) (paymentmanager.Payment
 	crud.LoopbackActingAsWithQueue(nil, "u1", q, m).Call(
 		router.Operation{Module: paymentmanager.ModelName, Entity: (&paymentmanager.Payment{}).ModelName(), Action: model.Create},
 		&crud.CreateArgs{Records: []model.Model{&paymentmanager.Payment{
-			Id: "p1", ReferenceModule: refModule, ReferenceId: "r1", Method: paymentmanager.MethodDebit, Channel: paymentmanager.ChannelTerminal, Currency: "CLP",
+			Id: "p1", ReferenceModule: refModule, ReferenceId: "r1", Method: paymentmanager.MethodDebit,
 		}}},
 		&out, func(err error) { callErr = err })
 	return out, callErr

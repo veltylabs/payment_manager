@@ -13,19 +13,19 @@ func (p *OnlinePaymentRequest) Create(a crud.CurrentUser, tx crud.Tx, m *Module)
 		return crud.RuleAnswer{}, &model.FieldError{Field: "id", Err: ErrMissingArgs}
 	}
 	// Verify id taken
-	_, err := m.repo.paymentById(p.TenantId, p.Id)
+	_, err := m.repo.paymentById(m.tenantID, p.Id)
 	if err == nil {
 		return crud.RuleAnswer{}, ErrIdTaken
 	}
 
-	amount, currency, err := m.Due(p.TenantId, p.ReferenceModule, p.ReferenceId)
+	amount, currency, err := m.Due(m.tenantID, p.ReferenceModule, p.ReferenceId)
 	if err != nil {
 		return crud.RuleAnswer{}, err
 	}
 
 	pay := Payment{
 		Id:              p.Id,
-		TenantId:        p.TenantId,
+		TenantId:        m.tenantID,
 		ReferenceModule: p.ReferenceModule,
 		ReferenceId:     p.ReferenceId,
 		Channel:         ChannelOnline,

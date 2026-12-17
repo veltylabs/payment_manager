@@ -4,7 +4,6 @@ package paymentmanager
 
 import (
 	"webtyp.com/model"
-	"webtyp.com/orm"
 	"webtyp.com/crud"
 	"webtyp.com/fmt"
 	"webtyp.com/time"
@@ -176,23 +175,6 @@ var Payment_ = struct {
 	Revision: "revision",
 }
 
-func ReadOnePayment(qb *orm.QB, model *Payment) (*Payment, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllPayment(qb *orm.QB) (PaymentList, error) {
-	var results PaymentList
-	err := qb.ReadAll(
-		func() model.Model { return &Payment{} },
-		func(m model.Model) { results = append(results, m.(*Payment)) },
-	)
-	return results, err
-}
-
 type Refund struct {
 	Id string
 	TenantId string
@@ -289,23 +271,6 @@ var Refund_ = struct {
 	CreatedAt: "created_at",
 }
 
-func ReadOneRefund(qb *orm.QB, model *Refund) (*Refund, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllRefund(qb *orm.QB) (RefundList, error) {
-	var results RefundList
-	err := qb.ReadAll(
-		func() model.Model { return &Refund{} },
-		func(m model.Model) { results = append(results, m.(*Refund)) },
-	)
-	return results, err
-}
-
 func (m *Refund) SchemaExt() []model.FieldExt {
 	return []model.FieldExt{
 		{Field: RefundModel.Fields[2], Ref: "payment", RefColumn: "id", OnDelete: ""},
@@ -357,23 +322,6 @@ var PaymentCounter_ = struct {
 }{
 	TenantId: "tenant_id",
 	NextNumber: "next_number",
-}
-
-func ReadOnePaymentCounter(qb *orm.QB, model *PaymentCounter) (*PaymentCounter, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllPaymentCounter(qb *orm.QB) (PaymentCounterList, error) {
-	var results PaymentCounterList
-	err := qb.ReadAll(
-		func() model.Model { return &PaymentCounter{} },
-		func(m model.Model) { results = append(results, m.(*PaymentCounter)) },
-	)
-	return results, err
 }
 
 type PaymentStatusResult struct {
@@ -583,23 +531,6 @@ var OnlinePaymentRequest_ = struct {
 	TokenField: "token_field",
 }
 
-func ReadOneOnlinePaymentRequest(qb *orm.QB, model *OnlinePaymentRequest) (*OnlinePaymentRequest, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllOnlinePaymentRequest(qb *orm.QB) (OnlinePaymentRequestList, error) {
-	var results OnlinePaymentRequestList
-	err := qb.ReadAll(
-		func() model.Model { return &OnlinePaymentRequest{} },
-		func(m model.Model) { results = append(results, m.(*OnlinePaymentRequest)) },
-	)
-	return results, err
-}
-
 type PaymentReconciliation struct {
 	Id string
 	TenantId string
@@ -677,23 +608,6 @@ var PaymentReconciliation_ = struct {
 	CreatedAt: "created_at",
 }
 
-func ReadOnePaymentReconciliation(qb *orm.QB, model *PaymentReconciliation) (*PaymentReconciliation, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllPaymentReconciliation(qb *orm.QB) (PaymentReconciliationList, error) {
-	var results PaymentReconciliationList
-	err := qb.ReadAll(
-		func() model.Model { return &PaymentReconciliation{} },
-		func(m model.Model) { results = append(results, m.(*PaymentReconciliation)) },
-	)
-	return results, err
-}
-
 type PaymentManualConfirmation struct {
 	Id string
 	TenantId string
@@ -764,23 +678,6 @@ var PaymentManualConfirmation_ = struct {
 	Note: "note",
 	ActorId: "actor_id",
 	CreatedAt: "created_at",
-}
-
-func ReadOnePaymentManualConfirmation(qb *orm.QB, model *PaymentManualConfirmation) (*PaymentManualConfirmation, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllPaymentManualConfirmation(qb *orm.QB) (PaymentManualConfirmationList, error) {
-	var results PaymentManualConfirmationList
-	err := qb.ReadAll(
-		func() model.Model { return &PaymentManualConfirmation{} },
-		func(m model.Model) { results = append(results, m.(*PaymentManualConfirmation)) },
-	)
-	return results, err
 }
 
 // ModelName is the module identity: Definition.Name.

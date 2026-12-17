@@ -6,7 +6,7 @@ import (
 )
 
 func (p *PaymentReconciliation) Reconcile(a crud.CurrentUser, m *Module, key crud.IdempotencyKey) (crud.FieldsToSave, error) {
-	n, err := m.ReconcilePayments(p.TenantId, time.NowUnix())
+	n, err := m.ReconcilePayments(m.tenantID, time.NowUnix())
 	if err != nil {
 		return nil, err
 	}

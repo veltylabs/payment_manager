@@ -8,7 +8,7 @@ import (
 func (p *Payment) Create(a crud.CurrentUser, tx crud.Tx, m *Module) (crud.RuleAnswer, error) {
 	if p.Method == MethodCash || p.Method == MethodTransfer {
 		// counter
-		amount, currency, err := m.Due(p.TenantId, p.ReferenceModule, p.ReferenceId)
+		amount, currency, err := m.Due(m.tenantID, p.ReferenceModule, p.ReferenceId)
 		if err != nil {
 			return crud.RuleAnswer{}, err
 		}
@@ -24,7 +24,7 @@ func (p *Payment) Create(a crud.CurrentUser, tx crud.Tx, m *Module) (crud.RuleAn
 		if m.term == nil {
 			return crud.RuleAnswer{}, ErrTerminalUnavailable
 		}
-		amount, currency, err := m.Due(p.TenantId, p.ReferenceModule, p.ReferenceId)
+		amount, currency, err := m.Due(m.tenantID, p.ReferenceModule, p.ReferenceId)
 		if err != nil {
 			return crud.RuleAnswer{}, err
 		}
