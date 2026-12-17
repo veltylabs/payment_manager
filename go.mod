@@ -13,13 +13,13 @@ require (
 	webtyp.com/html v0.0.36
 	webtyp.com/input v0.2.20
 	webtyp.com/lang v0.1.25
-	webtyp.com/layout v0.3.197
+	webtyp.com/layout v0.3.198
 	webtyp.com/model v0.2.37
 	webtyp.com/money v0.2.0
 	webtyp.com/orm v0.12.78
 	webtyp.com/router v0.5.28
 	webtyp.com/storage v0.2.16
-	webtyp.com/svg v0.3.46
+	webtyp.com/svg v0.3.56
 	webtyp.com/time v0.6.8
 	webtyp.com/unixid v0.3.7
 	webtyp.com/view v0.6.136
@@ -47,7 +47,7 @@ require (
 	webtyp.com/font v0.0.8 // indirect
 	webtyp.com/form v0.4.95 // indirect
 	webtyp.com/gamepad v0.0.4 // indirect
-	webtyp.com/icons v0.0.61 // indirect
+	webtyp.com/icons v0.0.62 // indirect
 	webtyp.com/image v0.1.30 // indirect
 	webtyp.com/json v0.5.40 // indirect
 	webtyp.com/jsvalue v0.1.6 // indirect
