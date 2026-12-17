@@ -13,7 +13,7 @@ require (
 	webtyp.com/html v0.0.36
 	webtyp.com/input v0.2.20
 	webtyp.com/lang v0.1.25
-	webtyp.com/layout v0.3.189
+	webtyp.com/layout v0.3.190
 	webtyp.com/model v0.2.36
 	webtyp.com/money v0.2.0
 	webtyp.com/orm v0.12.77
@@ -55,7 +55,7 @@ require (
 	webtyp.com/jsvalue v0.1.6 // indirect
 	webtyp.com/media v0.0.53 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
-	webtyp.com/preferences v0.0.31 // indirect
+	webtyp.com/preferences v0.0.32 // indirect
 	webtyp.com/print v0.0.4 // indirect
 	webtyp.com/rpc v0.2.62 // indirect
 	webtyp.com/securityevent v0.0.12 // indirect
