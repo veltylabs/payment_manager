@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	webtyp.com/components v0.8.99
-	webtyp.com/crud v0.0.50
+	webtyp.com/crud v0.0.51
 	webtyp.com/css v0.4.42
 	webtyp.com/ddl v0.0.66
 	webtyp.com/dom v0.13.41
@@ -13,16 +13,16 @@ require (
 	webtyp.com/html v0.0.36
 	webtyp.com/input v0.2.18
 	webtyp.com/lang v0.1.25
-	webtyp.com/layout v0.3.185
+	webtyp.com/layout v0.3.186
 	webtyp.com/model v0.2.35
 	webtyp.com/money v0.2.0
-	webtyp.com/orm v0.12.73
-	webtyp.com/router v0.5.25
+	webtyp.com/orm v0.12.74
+	webtyp.com/router v0.5.26
 	webtyp.com/storage v0.2.14
 	webtyp.com/svg v0.3.46
 	webtyp.com/time v0.6.8
 	webtyp.com/unixid v0.3.6
-	webtyp.com/view v0.6.128
+	webtyp.com/view v0.6.129
 	webtyp.com/widget v0.6.61
 	webtyp.com/widgetstyle v0.0.8
 )
