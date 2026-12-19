@@ -52,8 +52,8 @@ require (
 	webtyp.com/image v0.1.36 // indirect
 	webtyp.com/js v0.1.14 // indirect
 	webtyp.com/json v0.5.40 // indirect
-	webtyp.com/jsvalue v0.1.6 // indirect
-	webtyp.com/media v0.0.56 // indirect
+	webtyp.com/jsvalue v0.1.29 // indirect
+	webtyp.com/media v0.0.57 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
 	webtyp.com/preferences v0.0.35 // indirect
 	webtyp.com/print v0.0.6 // indirect
