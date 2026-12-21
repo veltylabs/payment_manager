@@ -56,7 +56,7 @@ require (
 	webtyp.com/media v0.0.59 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
 	webtyp.com/preferences v0.0.36 // indirect
-	webtyp.com/print v0.0.6 // indirect
+	webtyp.com/print v0.0.7 // indirect
 	webtyp.com/rpc v0.2.65 // indirect
 	webtyp.com/securityevent v0.0.13 // indirect
 )
