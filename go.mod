@@ -3,7 +3,7 @@ module github.com/veltylabs/payment_manager
 go 1.27.4
 
 require (
-	webtyp.com/components v0.8.107
+	webtyp.com/components v0.8.108
 	webtyp.com/crud v0.0.56
 	webtyp.com/css v0.4.44
 	webtyp.com/ddl v0.0.68
