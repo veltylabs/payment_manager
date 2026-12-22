@@ -24,7 +24,7 @@ require (
 	webtyp.com/unixid v0.3.8
 	webtyp.com/view v0.6.138
 	webtyp.com/widget v0.6.61
-	webtyp.com/widgetstyle v0.0.12
+	webtyp.com/widgetstyle v0.0.13
 )
 
 require (
@@ -39,7 +39,7 @@ require (
 	webtyp.com/crypto v0.0.34 // indirect
 	webtyp.com/definitioncheck v0.0.19 // indirect
 	webtyp.com/document v0.0.7 // indirect
-	webtyp.com/erd v0.0.88 // indirect
+	webtyp.com/erd v0.0.89 // indirect
 	webtyp.com/escape v0.1.0 // indirect
 	webtyp.com/fetch v0.1.34 // indirect
 	webtyp.com/filepath v0.1.3 // indirect
