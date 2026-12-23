@@ -4,21 +4,21 @@ go 1.27.4
 
 require (
 	webtyp.com/components v0.8.108
-	webtyp.com/crud v0.0.57
+	webtyp.com/crud v0.0.58
 	webtyp.com/css v0.4.44
-	webtyp.com/ddl v0.0.68
+	webtyp.com/ddl v0.0.69
 	webtyp.com/dom v0.13.48
-	webtyp.com/events v0.1.23
+	webtyp.com/events v0.1.24
 	webtyp.com/fmt v1.0.5
 	webtyp.com/html v0.0.42
 	webtyp.com/input v0.2.20
 	webtyp.com/lang v0.1.25
 	webtyp.com/layout v0.3.204
-	webtyp.com/model v0.2.37
+	webtyp.com/model v0.2.38
 	webtyp.com/money v0.2.0
-	webtyp.com/orm v0.12.80
-	webtyp.com/router v0.5.29
-	webtyp.com/storage v0.2.16
+	webtyp.com/orm v0.12.81
+	webtyp.com/router v0.5.30
+	webtyp.com/storage v0.2.17
 	webtyp.com/svg v0.3.56
 	webtyp.com/time v0.6.9
 	webtyp.com/unixid v0.3.8
@@ -33,13 +33,13 @@ require (
 	webtyp.com/base64 v0.0.6 // indirect
 	webtyp.com/buildassets v0.0.1 // indirect
 	webtyp.com/calendar v0.1.1 // indirect
-	webtyp.com/color v0.1.20 // indirect
+	webtyp.com/color v0.1.21 // indirect
 	webtyp.com/context v0.0.23 // indirect
 	webtyp.com/country v0.0.6 // indirect
 	webtyp.com/crypto v0.0.34 // indirect
 	webtyp.com/definitioncheck v0.0.19 // indirect
 	webtyp.com/document v0.0.7 // indirect
-	webtyp.com/erd v0.0.90 // indirect
+	webtyp.com/erd v0.0.91 // indirect
 	webtyp.com/escape v0.1.0 // indirect
 	webtyp.com/fetch v0.1.34 // indirect
 	webtyp.com/filepath v0.1.3 // indirect
@@ -53,10 +53,10 @@ require (
 	webtyp.com/js v0.1.14 // indirect
 	webtyp.com/json v0.5.40 // indirect
 	webtyp.com/jsvalue v0.1.29 // indirect
-	webtyp.com/media v0.0.59 // indirect
+	webtyp.com/media v0.0.60 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
-	webtyp.com/preferences v0.0.37 // indirect
+	webtyp.com/preferences v0.0.38 // indirect
 	webtyp.com/print v0.0.7 // indirect
-	webtyp.com/rpc v0.2.66 // indirect
-	webtyp.com/securityevent v0.0.13 // indirect
+	webtyp.com/rpc v0.2.67 // indirect
+	webtyp.com/securityevent v0.0.14 // indirect
 )
