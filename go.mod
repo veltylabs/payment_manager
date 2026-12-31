@@ -46,14 +46,14 @@ require (
 	webtyp.com/files v0.0.4 // indirect
 	webtyp.com/filetype v0.1.5 // indirect
 	webtyp.com/font v0.0.8 // indirect
-	webtyp.com/form v0.4.116 // indirect
+	webtyp.com/form v0.4.117 // indirect
 	webtyp.com/gamepad v0.0.6 // indirect
 	webtyp.com/icons v0.0.74 // indirect
-	webtyp.com/image v0.1.45 // indirect
+	webtyp.com/image v0.1.46 // indirect
 	webtyp.com/js v0.1.15 // indirect
 	webtyp.com/json v0.5.40 // indirect
 	webtyp.com/jsvalue v0.1.30 // indirect
-	webtyp.com/media v0.0.70 // indirect
+	webtyp.com/media v0.0.71 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
 	webtyp.com/preferences v0.0.49 // indirect
 	webtyp.com/print v0.0.7 // indirect
