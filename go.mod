@@ -3,7 +3,7 @@ module github.com/veltylabs/payment_manager
 go 1.27.4
 
 require (
-	webtyp.com/components v0.9.6
+	webtyp.com/components v0.9.7
 	webtyp.com/crud v0.1.2
 	webtyp.com/css v0.4.56
 	webtyp.com/ddl v0.0.70
@@ -13,7 +13,7 @@ require (
 	webtyp.com/html v0.0.44
 	webtyp.com/input v0.2.26
 	webtyp.com/lang v0.1.30
-	webtyp.com/layout v0.4.5
+	webtyp.com/layout v0.4.6
 	webtyp.com/model v0.3.2
 	webtyp.com/money v0.2.15
 	webtyp.com/orm v0.13.0
@@ -46,7 +46,7 @@ require (
 	webtyp.com/files v0.0.4 // indirect
 	webtyp.com/filetype v0.1.5 // indirect
 	webtyp.com/font v0.0.8 // indirect
-	webtyp.com/form v0.4.111 // indirect
+	webtyp.com/form v0.4.112 // indirect
 	webtyp.com/gamepad v0.0.6 // indirect
 	webtyp.com/icons v0.0.69 // indirect
 	webtyp.com/image v0.1.41 // indirect
@@ -57,7 +57,7 @@ require (
 	webtyp.com/msgtype v0.1.2 // indirect
 	webtyp.com/preferences v0.0.45 // indirect
 	webtyp.com/print v0.0.7 // indirect
-	webtyp.com/pwa v0.3.1 // indirect
+	webtyp.com/pwa v0.3.2 // indirect
 	webtyp.com/rpc v0.2.74 // indirect
 	webtyp.com/securityevent v0.0.16 // indirect
 )
