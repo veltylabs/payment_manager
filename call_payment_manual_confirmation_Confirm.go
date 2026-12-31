@@ -15,6 +15,6 @@ func (p *PaymentManualConfirmation) Confirm(a crud.CurrentUser, m *Module, key c
 		return nil, ErrPaymentNotPending
 	}
 	pay.PaidAt = time.NowUnix()
-	_, err = m.close(pay, EventPaymentPaid)
+	_, err = m.close(pay, EventPay)
 	return nil, err
 }

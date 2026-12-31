@@ -21,6 +21,7 @@ type Payment struct {
 	Status string
 	RefundedAmount int64
 	ProviderToken string
+	TerminalState string
 	Provider string
 	AuthorizationCode string
 	PaymentTypeCode string
@@ -49,7 +50,7 @@ func (PaymentTerminalStatus) ModelName() string { return "payment.TerminalStatus
 
 func (m *Payment) Schema() []model.Field { return PaymentModel.Fields }
 
-func (m *Payment) Pointers() []any { return []any{&m.Id, &m.TenantId, &m.ReferenceModule, &m.ReferenceId, &m.Channel, &m.Method, &m.Amount, &m.Currency, &m.Status, &m.RefundedAmount, &m.ProviderToken, &m.Provider, &m.AuthorizationCode, &m.PaymentTypeCode, &m.Installments, &m.CardLast4, &m.ReceiptNumber, &m.ReturnTo, &m.CreatedBy, (*int64)(&m.CreatedAt), (*int64)(&m.PaidAt), (*int64)(&m.UpdatedAt), &m.Revision} }
+func (m *Payment) Pointers() []any { return []any{&m.Id, &m.TenantId, &m.ReferenceModule, &m.ReferenceId, &m.Channel, &m.Method, &m.Amount, &m.Currency, &m.Status, &m.RefundedAmount, &m.ProviderToken, &m.TerminalState, &m.Provider, &m.AuthorizationCode, &m.PaymentTypeCode, &m.Installments, &m.CardLast4, &m.ReceiptNumber, &m.ReturnTo, &m.CreatedBy, (*int64)(&m.CreatedAt), (*int64)(&m.PaidAt), (*int64)(&m.UpdatedAt), &m.Revision} }
 
 func (m *Payment) IsNil() bool { return m == nil }
 
@@ -65,6 +66,7 @@ func (m *Payment) EncodeFields(w model.FieldWriter) {
 	w.String("status", m.Status)
 	w.Int("refunded_amount", m.RefundedAmount)
 	if m.ProviderToken != "" { w.String("provider_token", m.ProviderToken) }
+	if m.TerminalState != "" { w.String("terminal_state", m.TerminalState) }
 	if m.Provider != "" { w.String("provider", m.Provider) }
 	if m.AuthorizationCode != "" { w.String("authorization_code", m.AuthorizationCode) }
 	if m.PaymentTypeCode != "" { w.String("payment_type_code", m.PaymentTypeCode) }
@@ -91,6 +93,7 @@ func (m *Payment) DecodeFields(r model.FieldReader) {
 	if v, ok := r.String("status"); ok { m.Status = v }
 	if v, ok := r.Int("refunded_amount"); ok { m.RefundedAmount = v }
 	if v, ok := r.String("provider_token"); ok { m.ProviderToken = v }
+	if v, ok := r.String("terminal_state"); ok { m.TerminalState = v }
 	if v, ok := r.String("provider"); ok { m.Provider = v }
 	if v, ok := r.String("authorization_code"); ok { m.AuthorizationCode = v }
 	if v, ok := r.String("payment_type_code"); ok { m.PaymentTypeCode = v }
@@ -137,6 +140,7 @@ var Payment_ = struct {
 	Status string
 	RefundedAmount string
 	ProviderToken string
+	TerminalState string
 	Provider string
 	AuthorizationCode string
 	PaymentTypeCode string
@@ -161,6 +165,7 @@ var Payment_ = struct {
 	Status: "status",
 	RefundedAmount: "refunded_amount",
 	ProviderToken: "provider_token",
+	TerminalState: "terminal_state",
 	Provider: "provider",
 	AuthorizationCode: "authorization_code",
 	PaymentTypeCode: "payment_type_code",

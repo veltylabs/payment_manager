@@ -12,6 +12,7 @@ erDiagram
         string status
         int refunded_amount
         string provider_token
+        string terminal_state
         string authorization_code
         string payment_type_code
         int installments

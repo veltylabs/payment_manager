@@ -129,7 +129,7 @@ func TestTerminal_Unreachable(t *testing.T) {
 	if out.Status != paymentmanager.StatusPending || out.ProviderToken != "" {
 		t.Fatalf("expected pending with no token, got %q / %q", out.Status, out.ProviderToken)
 	}
-	if len(q.failed) == 0 {
-		t.Fatal("the failed push must be recorded in the queue")
+	if out.TerminalState != paymentmanager.TerminalNotAnswering {
+		t.Fatalf("the payment must say the machine did not answer, got %q", out.TerminalState)
 	}
 }

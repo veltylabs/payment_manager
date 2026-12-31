@@ -252,10 +252,11 @@ func (m *Module) settle(p Payment, result GatewayResult, fromReconcile bool) (Pa
 }
 
 // close aplica event a un pago, lo guarda con control de revisión y publica.
-func (m *Module) close(p Payment, event string) (Payment, error) {
-	// close solo recibe pagos PENDING con PAY/FAIL/CANCEL/EXPIRE: la transición
-	// siempre existe.
-	next, _ := Transition(p.Status, event)
+func (m *Module) close(p Payment, event TransitionEvent) (Payment, error) {
+	next, err := Transition(p.Status, event)
+	if err != nil {
+		return p, err
+	}
 	expected := p.Revision
 	p.Status = next
 	p.Revision++
@@ -378,4 +379,3 @@ func (m *Module) ListPayments(tenantId string, from, to time.Unix) ([]Payment, e
 func (m *Module) ListRefunds(tenantId, paymentId string) ([]Refund, error) {
 	return m.repo.refundsByPayment(tenantId, paymentId)
 }
-

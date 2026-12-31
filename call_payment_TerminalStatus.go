@@ -13,6 +13,9 @@ func (p *Payment) TerminalStatus(a crud.CurrentUser, m *Module, key crud.Idempot
 	if int64(time.NowUnix()-p.CreatedAt) > m.timeouts.TerminalPayWindowSeconds {
 		return nil, nil // período terminado: se mantiene pendiente y se ofrece confirmación manual
 	}
+	if p.TerminalState == TerminalNotAnswering {
+		return nil, nil // el cobro nunca llegó a la máquina: no hay nada que consultar
+	}
 	if p.ProviderToken == "" {
 		return nil, ErrTerminalUnreachable
 	}

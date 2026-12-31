@@ -60,6 +60,8 @@ var PaymentModel = model.Definition{
 		{Name: "status", Type: model.Text(), NotNull: true, Item: model.ItemDescription, ServerOnly: true},
 		{Name: "refunded_amount", Type: model.Int()},
 		{Name: "provider_token", Type: model.Text(), OmitEmpty: true, ServerOnly: true},
+		// Lo que pasó con la máquina de tarjetas (TerminalNotAnswering); vacío si respondió.
+		{Name: "terminal_state", Type: model.Text(), OmitEmpty: true, ServerOnly: true},
 		{Name: "provider", Type: model.Text(), OmitEmpty: true, Permitted: model.Permitted{Letters: true, Numbers: true, Extra: []rune{'_', '-'}, Maximum: 30}, ServerOnly: true},
 		// Lo que devuelve la pasarela se valida antes de guardarse: código de
 		// autorización hasta 6 caracteres (Webpay) y últimos 4 dígitos de la tarjeta.

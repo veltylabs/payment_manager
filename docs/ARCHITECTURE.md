@@ -45,7 +45,7 @@ stateDiagram-v2
 ## Puertos
 
 - `Gateway` (`Start`, `Commit`, `Status`, `Refund`): la pasarela concreta (`github.com/veltylabs/transbank`) la inyecta la app; `sandbox/` es la versión en memoria.
-- `Terminal` (`Push`, `Status`): la máquina de cobro de una caja (como `github.com/veltylabs/tuu`). El servidor empuja el monto al equipo y consulta el estado intermitentemente; el comprobante o boleta se imprime allá (sin número de recibo local).
+- `Terminal` (`Push`, `Status`): la máquina de cobro de una caja (como `github.com/veltylabs/tuu`). El servidor empuja el monto al equipo y consulta el estado intermitentemente; el comprobante o boleta se imprime allá (sin número de recibo local). Si la máquina no contesta, el pago se crea igual, pendiente y con `terminal_state = not_answering`; la pantalla de cobro lo avisa y ofrece confirmarlo a mano (`payment_manual_confirmation`).
 - `ChargeReader`: el módulo dueño de la referencia responde cuánto se cobra (`Deps.Charges`).
 - `PaidAmount(tenant, paymentId, module, reference)`: lo usa el módulo dueño para verificar un pago antes de confirmar (lo satisface `*Module` estructuralmente).
 

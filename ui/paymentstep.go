@@ -47,6 +47,8 @@ const (
 	textRegisterPay  lang.Text = "Register payment"
 	textPayOnline    lang.Text = "Pay online"
 	textWaitingCard  lang.Text = "Waiting for the card on the machine…"
+	textConfirmNote  lang.Text = "Note"
+	textConfirmPaid  lang.Text = "Payment made correctly"
 )
 
 const terminalPollMillis = 3000
@@ -189,8 +191,39 @@ func (s *PaymentStep) startTerminal() {
 			s.errMsg.Set(err.Error())
 			return
 		}
+		if out.TerminalState == paymentmanager.TerminalNotAnswering {
+			s.offerManualConfirmation(out.Id)
+			return
+		}
 		s.amount.Set(lang.Translate(textWaitingCard).String())
 		s.pollTerminal(out.Id)
+	})
+}
+
+// offerManualConfirmation reemplaza el botón de cobro cuando la máquina no contestó: quien cobra lo hace
+// en la máquina y lo confirma aquí, con una nota.
+func (s *PaymentStep) offerManualConfirmation(paymentID string) {
+	s.busy.Set(false)
+	s.errMsg.Set(lang.Translate(lang.Text(paymentmanager.ErrTerminalUnreachable.Error())).String())
+	note := NewString("")
+	confirm := func() { s.confirmByHand(paymentID, note.Get()) }
+	s.body.Set([]*Element{
+		Label().Text(lang.Translate(textConfirmNote).String()).Child(Input("text").Attr("name", "confirm-note").Bind(note)),
+		s.payButton(textConfirmPaid, confirm),
+	})
+}
+
+func (s *PaymentStep) confirmByHand(paymentID, note string) {
+	args := &crud.CreateArgs{Records: []model.Model{&paymentmanager.PaymentManualConfirmation{Id: s.IDs.NewID(), PaymentId: paymentID, Note: note}}}
+	s.Caller.Call(router.Operation{Module: paymentmanager.ModelName, Entity: (&paymentmanager.PaymentManualConfirmation{}).ModelName(), Action: model.Create}, args, &paymentmanager.PaymentManualConfirmation{}, func(err error) {
+		s.busy.Set(false)
+		if err != nil {
+			s.errMsg.Set(err.Error())
+			return
+		}
+		if s.OnPaid != nil {
+			s.OnPaid(paymentID)
+		}
 	})
 }
 

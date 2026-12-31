@@ -1,5 +1,10 @@
 package paymentmanager
 
+// TerminalNotAnswering en Payment.TerminalState: la máquina no contestó al enviarle el cobro; el pago
+// queda pendiente y la pantalla ofrece confirmarlo a mano.
+// Ejemplo: if pay.TerminalState == TerminalNotAnswering { offerManualConfirmation() }
+const TerminalNotAnswering = "not_answering"
+
 const (
 	StatusStarted    = "started"
 	ReconcilePending = "pending"
