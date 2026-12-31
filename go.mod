@@ -4,42 +4,42 @@ go 1.27.4
 
 require (
 	webtyp.com/components v0.9.7
-	webtyp.com/crud v0.1.3
-	webtyp.com/css v0.4.56
-	webtyp.com/ddl v0.0.70
+	webtyp.com/crud v0.1.5
+	webtyp.com/css v0.4.57
+	webtyp.com/ddl v0.0.71
 	webtyp.com/dom v0.13.49
 	webtyp.com/events v0.1.25
 	webtyp.com/fmt v1.0.6
 	webtyp.com/html v0.0.45
-	webtyp.com/input v0.2.26
-	webtyp.com/lang v0.1.30
+	webtyp.com/input v0.2.27
+	webtyp.com/lang v0.1.31
 	webtyp.com/layout v0.4.10
 	webtyp.com/model v0.3.2
 	webtyp.com/money v0.2.17
-	webtyp.com/orm v0.13.1
-	webtyp.com/router v0.5.33
-	webtyp.com/storage v0.3.0
+	webtyp.com/orm v0.13.3
+	webtyp.com/router v0.5.34
+	webtyp.com/storage v0.3.1
 	webtyp.com/svg v0.3.57
-	webtyp.com/time v0.7.1
-	webtyp.com/unixid v0.3.10
-	webtyp.com/view v0.7.4
+	webtyp.com/time v0.7.2
+	webtyp.com/unixid v0.3.11
+	webtyp.com/view v0.7.6
 	webtyp.com/widget v0.6.62
 	webtyp.com/widgetstyle v0.0.19
 )
 
 require (
 	webtyp.com/await v0.1.5 // indirect
-	webtyp.com/backoff v0.2.8 // indirect
+	webtyp.com/backoff v0.2.9 // indirect
 	webtyp.com/base64 v0.0.6 // indirect
 	webtyp.com/buildassets v0.0.1 // indirect
 	webtyp.com/calendar v0.1.1 // indirect
-	webtyp.com/color v0.1.27 // indirect
+	webtyp.com/color v0.1.29 // indirect
 	webtyp.com/context v0.0.25 // indirect
-	webtyp.com/country v0.0.10 // indirect
+	webtyp.com/country v0.0.11 // indirect
 	webtyp.com/crypto v0.0.34 // indirect
 	webtyp.com/definitioncheck v0.0.22 // indirect
 	webtyp.com/document v0.0.7 // indirect
-	webtyp.com/erd v0.0.102 // indirect
+	webtyp.com/erd v0.0.104 // indirect
 	webtyp.com/escape v0.1.0 // indirect
 	webtyp.com/fetch v0.1.36 // indirect
 	webtyp.com/filepath v0.1.3 // indirect
@@ -55,9 +55,9 @@ require (
 	webtyp.com/jsvalue v0.1.30 // indirect
 	webtyp.com/media v0.0.68 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
-	webtyp.com/preferences v0.0.46 // indirect
+	webtyp.com/preferences v0.0.48 // indirect
 	webtyp.com/print v0.0.7 // indirect
 	webtyp.com/pwa v0.3.4 // indirect
-	webtyp.com/rpc v0.2.75 // indirect
-	webtyp.com/securityevent v0.0.17 // indirect
+	webtyp.com/rpc v0.2.77 // indirect
+	webtyp.com/securityevent v0.0.18 // indirect
 )
